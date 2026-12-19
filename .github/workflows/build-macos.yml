@@ -34,6 +34,26 @@ jobs:
           set -o pipefail
           UNIVERSAL=1 bash ./CM170Meter/Scripts/build-app.sh 2>&1 | tee ci-logs/build.log
 
+      - name: Smoke test (launch app + probe with no meter attached)
+        continue-on-error: true
+        run: |
+          APP="CM170Meter/build/CM170 Meter.app"
+          DB="$HOME/Library/Application Support/CM170 Meter/recordings.sqlite"
+          {
+            echo "== probe (expected: NOT FOUND, clean exit)"
+            "$APP/Contents/MacOS/CM170Meter" --probe 3 || echo "probe exit code $?"
+            echo "== launching app"
+            "$APP/Contents/MacOS/CM170Meter" &
+            PID=$!
+            sleep 8
+            if kill -0 $PID 2>/dev/null; then echo "APP STILL RUNNING after 8s: OK"; else echo "APP EXITED EARLY: FAIL"; fi
+            kill $PID 2>/dev/null || true
+            echo "== database"
+            ls -la "$HOME/Library/Application Support/CM170 Meter/" || echo "no data dir"
+            sqlite3 "$DB" ".tables" "select key,value from settings" "pragma user_version" || true
+          } 2>&1 | tee ci-logs/smoke.log
+          grep -q "APP STILL RUNNING" ci-logs/smoke.log
+
       - name: Verify app bundle
         run: |
           APP="CM170Meter/build/CM170 Meter.app"
