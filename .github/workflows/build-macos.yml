@@ -32,7 +32,7 @@ jobs:
       - name: Build universal app
         run: |
           set -o pipefail
-          UNIVERSAL=1 ./CM170Meter/Scripts/build-app.sh 2>&1 | tee ci-logs/build.log
+          UNIVERSAL=1 bash ./CM170Meter/Scripts/build-app.sh 2>&1 | tee ci-logs/build.log
 
       - name: Verify app bundle
         run: |
