@@ -4,10 +4,21 @@ import AppKit
 final class AppDelegate: NSObject, NSApplicationDelegate {
     private let model = MeterModel()
     private var statusItemController: StatusItemController?
+    private var historyWindow: HistoryWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        statusItemController = StatusItemController(model: model)
+        let history = HistoryWindowController(model: model)
+        historyWindow = history
+        statusItemController = StatusItemController(model: model, openHistory: { history.show() })
         model.start()
+
+        // First launch: register as a login item so the Sunday schedule works unattended.
+        // It stays visible and switchable in the History window and System Settings > Login Items.
+        let key = "didOfferLoginItem"
+        if !UserDefaults.standard.bool(forKey: key) {
+            UserDefaults.standard.set(true, forKey: key)
+            try? LoginItem.setEnabled(true)
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {

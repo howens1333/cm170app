@@ -1,21 +1,27 @@
 #if os(macOS)
 import AppKit
 import SwiftUI
-import CM170Core
 import Combine
+import CM170Core
 
-/// Menu bar icon (plus the live number while connected) and the popover it opens.
+/// Menu bar icon (plus the live number while connected, and a red dot while recording)
+/// and the popover it opens.
 final class StatusItemController: NSObject {
     private let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let popover = NSPopover()
     private var subscription: AnyCancellable?
+    private let font = NSFont.monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
 
-    init(model: MeterModel) {
+    init(model: MeterModel, openHistory: @escaping () -> Void) {
         super.init()
 
+        let root = PopoverView(model: model, openHistory: { [weak self] in
+            self?.popover.performClose(nil)
+            openHistory()
+        })
         popover.behavior = .transient            // closes when you click elsewhere
         popover.contentSize = NSSize(width: PopoverView.size.width, height: PopoverView.size.height)
-        popover.contentViewController = NSHostingController(rootView: PopoverView(model: model))
+        popover.contentViewController = NSHostingController(rootView: root)
 
         if let button = statusItem.button {
             if let icon = NSImage(systemSymbolName: "waveform", accessibilityDescription: "CM170 sound level") {
@@ -24,25 +30,32 @@ final class StatusItemController: NSObject {
             } else {
                 button.title = "dB"
             }
-            button.font = NSFont.monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
             button.target = self
             button.action = #selector(togglePopover(_:))
         }
 
-        subscription = model.$state
+        subscription = Publishers.CombineLatest(model.$state, model.$recording)
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] in self?.render($0) }
+            .sink { [weak self] state, recording in self?.render(state, recording) }
     }
 
-    private func render(_ state: MeterState) {
+    private func render(_ state: MeterState, _ recording: RecordingEngine.Status?) {
         guard let button = statusItem.button else { return }
-        if case .live(let reading) = state {
-            button.appearsDisabled = false
-            button.title = String(format: " %.1f", reading.decibels)
-        } else {
-            button.appearsDisabled = true       // dimmed icon = no live reading
-            button.title = ""
+        let isRecording = recording?.active != nil
+        let title = NSMutableAttributedString()
+        if isRecording {
+            title.append(NSAttributedString(string: " \u{25CF}",
+                                            attributes: [.foregroundColor: NSColor.systemRed, .font: font]))
         }
+        var isLive = false
+        if case .live(let reading) = state {
+            isLive = true
+            title.append(NSAttributedString(string: String(format: " %.1f", reading.decibels),
+                                            attributes: [.font: font]))
+        }
+        button.attributedTitle = title
+        button.appearsDisabled = !isLive && !isRecording     // dimmed icon = nothing live
+        button.toolTip = isRecording ? "CM170 Meter: recording" : "CM170 Meter"
     }
 
     @objc private func togglePopover(_ sender: AnyObject?) {

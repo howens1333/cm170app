@@ -4,9 +4,10 @@ import AppKit
 import CM170Core
 
 struct PopoverView: View {
-    static let size = CGSize(width: 260, height: 210)
+    static let size = CGSize(width: 280, height: 360)
 
     @ObservedObject var model: MeterModel
+    let openHistory: () -> Void
 
     var body: some View {
         VStack(spacing: 10) {
@@ -19,9 +20,13 @@ struct PopoverView: View {
             Spacer(minLength: 0)
 
             Divider()
+            recordingSection
+            Divider()
+
             HStack {
                 statusLabel
                 Spacer()
+                Button("History…") { openHistory() }
                 Button("Quit") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
             }
@@ -30,6 +35,8 @@ struct PopoverView: View {
         .padding(16)
         .frame(width: Self.size.width, height: Self.size.height)
     }
+
+    // MARK: Live reading (unchanged behaviour)
 
     @ViewBuilder
     private var content: some View {
@@ -80,6 +87,65 @@ struct PopoverView: View {
         if r.isUnderRange { return "UNDER RANGE" }
         return r.timeWeighting.rawValue
     }
+
+    // MARK: Recording
+
+    @ViewBuilder
+    private var recordingSection: some View {
+        VStack(spacing: 8) {
+            if let status = model.recording, let active = status.active {
+                HStack(spacing: 6) {
+                    Image(systemName: "record.circle.fill").foregroundStyle(.red)
+                    Text("Recording").font(.caption.weight(.semibold))
+                    Text("· \(active.kind.displayName)").font(.caption).foregroundStyle(.secondary)
+                    Spacer()
+                    TimelineView(.periodic(from: .now, by: 1)) { context in
+                        Text(Formatting.duration(context.date.timeIntervalSince(active.start)))
+                            .font(.caption.monospacedDigit())
+                    }
+                }
+                Text(status.meterLive
+                     ? "\(status.sampleCount) measurements saved"
+                     : "Waiting for the meter… (no data is invented)")
+                    .font(.caption)
+                    .foregroundStyle(status.meterLive ? Color.secondary : Color.orange)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                Text(idleText)
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            if model.engine != nil {
+                if model.recording?.active != nil {
+                    Button(action: { model.toggleRecording() }) {
+                        Label("Stop Recording", systemImage: "stop.fill").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent).tint(.red)
+                } else {
+                    Button(action: { model.toggleRecording() }) {
+                        Label("Start Recording", systemImage: "record.circle").frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+            }
+
+            if let error = model.recording?.errorMessage ?? model.storageError {
+                Text(error).font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private var idleText: String {
+        guard let status = model.recording else { return "Not recording" }
+        if let next = status.nextScheduledStart {
+            return "Not recording · next scheduled \(next.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute()))"
+        }
+        return "Not recording · schedule is off"
+    }
+
+    // MARK: Connection status
 
     private var statusLabel: some View {
         HStack(spacing: 5) {
