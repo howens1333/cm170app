@@ -1,6 +1,7 @@
 #if os(macOS)
 import AppKit
 import SwiftUI
+import CM170Core
 import Combine
 
 /// Menu bar icon (plus the live number while connected) and the popover it opens.
