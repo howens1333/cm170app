@@ -29,15 +29,28 @@ jobs:
       - name: Run unit tests
         run: swift test --package-path CM170Meter
 
-      - name: Build app bundle (Apple silicon + Intel)
-        run: UNIVERSAL=1 ./CM170Meter/Scripts/build-app.sh
+      - name: Build Intel app bundle
+        run: ./CM170Meter/Scripts/build-app.sh
+
+      - name: Build Apple silicon executable
+        run: |
+          swift build --package-path CM170Meter -c release --arch arm64
+          ARM_BIN="$(swift build --package-path CM170Meter -c release --arch arm64 --show-bin-path)/CM170Meter"
+          lipo -create \
+            "CM170Meter/build/CM170 Meter.app/Contents/MacOS/CM170Meter" \
+            "$ARM_BIN" \
+            -output /tmp/CM170Meter-universal
+          install -m 755 /tmp/CM170Meter-universal \
+            "CM170Meter/build/CM170 Meter.app/Contents/MacOS/CM170Meter"
+          codesign --force --deep --sign - "CM170Meter/build/CM170 Meter.app"
 
       - name: Verify app bundle
         run: |
-          test -d "CM170Meter/build/CM170 Meter.app"
-          test -x "CM170Meter/build/CM170 Meter.app/Contents/MacOS/CM170Meter"
-          file "CM170Meter/build/CM170 Meter.app/Contents/MacOS/CM170Meter"
-          codesign --verify --deep --strict "CM170Meter/build/CM170 Meter.app"
+          APP="CM170Meter/build/CM170 Meter.app"
+          test -d "$APP"
+          test -x "$APP/Contents/MacOS/CM170Meter"
+          lipo -verify_arch arm64 x86_64 "$APP/Contents/MacOS/CM170Meter"
+          codesign --verify --deep --strict "$APP"
 
       - name: Upload downloadable app
         uses: actions/upload-artifact@v4
