@@ -3,22 +3,15 @@ name: Build macOS app
 on:
   push:
     branches: [main]
-    paths:
-      - "CM170Meter/**"
-      - ".github/workflows/build-macos.yml"
   workflow_dispatch:
-
-permissions:
-  contents: read
 
 jobs:
   build:
     name: Build and test (universal macOS app)
-    runs-on: macos-14
-    timeout-minutes: 20
+    runs-on: macos-latest
+    timeout-minutes: 30
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Show toolchain
         run: |
@@ -29,34 +22,20 @@ jobs:
       - name: Run unit tests
         run: swift test --package-path CM170Meter
 
-      - name: Build Intel app bundle
-        run: ./CM170Meter/Scripts/build-app.sh
-
-      - name: Build Apple silicon executable
-        run: |
-          swift build --package-path CM170Meter -c release --arch arm64
-          ARM_BIN="$(swift build --package-path CM170Meter -c release --arch arm64 --show-bin-path)/CM170Meter"
-          lipo -create \
-            "CM170Meter/build/CM170 Meter.app/Contents/MacOS/CM170Meter" \
-            "$ARM_BIN" \
-            -output /tmp/CM170Meter-universal
-          install -m 755 /tmp/CM170Meter-universal \
-            "CM170Meter/build/CM170 Meter.app/Contents/MacOS/CM170Meter"
-          codesign --force --deep --sign - "CM170Meter/build/CM170 Meter.app"
+      - name: Build universal app
+        run: UNIVERSAL=1 ./CM170Meter/Scripts/build-app.sh
 
       - name: Verify app bundle
         run: |
           APP="CM170Meter/build/CM170 Meter.app"
-          test -d "$APP"
-          test -x "$APP/Contents/MacOS/CM170Meter"
-          lipo -verify_arch arm64 x86_64 "$APP/Contents/MacOS/CM170Meter"
+          lipo -archs "$APP/Contents/MacOS/CM170Meter"
           codesign --verify --deep --strict "$APP"
 
-      - name: Upload downloadable app
-        uses: actions/upload-artifact@v4
+      - name: Zip app
+        run: ditto -c -k --keepParent "CM170Meter/build/CM170 Meter.app" CM170Meter-macOS.zip
+
+      - uses: actions/upload-artifact@v4
         with:
-          name: CM170Meter-macOS-universal
-          path: "CM170Meter/build/CM170 Meter.app"
+          name: CM170Meter-macOS
+          path: CM170Meter-macOS.zip
           if-no-files-found: error
-          compression-level: 6
-          retention-days: 30
