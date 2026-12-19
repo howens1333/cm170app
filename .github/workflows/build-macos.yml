@@ -1,0 +1,49 @@
+name: Build macOS app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "CM170Meter/**"
+      - ".github/workflows/build-macos.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (universal macOS app)
+    runs-on: macos-14
+    timeout-minutes: 20
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          sw_vers
+          swift --version
+          xcodebuild -version
+
+      - name: Run unit tests
+        run: swift test --package-path CM170Meter
+
+      - name: Build app bundle (Apple silicon + Intel)
+        run: UNIVERSAL=1 ./CM170Meter/Scripts/build-app.sh
+
+      - name: Verify app bundle
+        run: |
+          test -d "CM170Meter/build/CM170 Meter.app"
+          test -x "CM170Meter/build/CM170 Meter.app/Contents/MacOS/CM170Meter"
+          file "CM170Meter/build/CM170 Meter.app/Contents/MacOS/CM170Meter"
+          codesign --verify --deep --strict "CM170Meter/build/CM170 Meter.app"
+
+      - name: Upload downloadable app
+        uses: actions/upload-artifact@v4
+        with:
+          name: CM170Meter-macOS-universal
+          path: "CM170Meter/build/CM170 Meter.app"
+          if-no-files-found: error
+          compression-level: 6
+          retention-days: 30
