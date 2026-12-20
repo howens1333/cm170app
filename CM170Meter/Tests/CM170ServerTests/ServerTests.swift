@@ -131,6 +131,16 @@ final class HubTests: XCTestCase {
         hub.unsubscribe(token); hub.update(reading: makeReading(650)); XCTAssertEqual(count, 2)
     }
 
+    func testJSONFormattingIsExactAndPlatformIndependent() {
+        let hub = LiveDataHub()
+        hub.update(state: .live(makeReading(701)))
+        let text = String(decoding: hub.snapshot().jsonData(), as: UTF8.self)
+        XCTAssertTrue(text.contains("\"decibels\":70.1,"), text)         // never 70.099999999999994
+        hub.update(state: .live(makeReading(1000)))
+        XCTAssertTrue(String(decoding: hub.snapshot().jsonData(), as: UTF8.self).contains("\"decibels\":100.0,"))
+        XCTAssertTrue(text.hasPrefix("{\"available\":true,") && text.hasSuffix("}"))
+    }
+
     func testJSONShape() throws {
         let hub = LiveDataHub()
         hub.update(state: .live(makeReading(724)))

@@ -33,6 +33,9 @@ final class EndToEndTests: XCTestCase {
         var timing = MeterMonitor.Timing(); timing.pollInterval = 0.05
         let monitor = MeterMonitor(provider: provider, timing: timing)
         let store = try SQLiteRecordingStore(path: NSTemporaryDirectory() + "e2e-\(UUID().uuidString).sqlite")
+        // Isolate from the real clock: the live Sunday schedule must not start a recording mid-test.
+        let off = WeeklySchedule(enabled: false, weekday: 1, startMinutes: 360, endMinutes: 780)
+        try store.setSetting("schedule", String(decoding: try JSONEncoder().encode(off), as: UTF8.self))
         let engine = RecordingEngine(store: store, sampleInterval: 0.2)
         let server = LocalServer(hub: hub)
 

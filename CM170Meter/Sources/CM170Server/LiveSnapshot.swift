@@ -34,30 +34,47 @@ public struct LiveSnapshot: Equatable {
         return a == b
     }
 
-    /// Compact JSON. Unavailable values are explicit `null`s, never zeros or last-known numbers.
+    /// Compact JSON, written by hand so the output is identical on every platform
+    /// (decibels always have exactly one decimal). Unavailable values are explicit `null`s,
+    /// never zeros or last-known numbers.
     public func jsonData(timeZone: TimeZone = .current) -> Data {
         let f = ISO8601DateFormatter()
         f.timeZone = timeZone
         f.formatOptions = [.withInternetDateTime]
-        func iso(_ d: Date?) -> Any { d.map { f.string(from: $0) } ?? NSNull() }
-        let object: [String: Any] = [
-            "connected": connected,
-            "available": available,
-            "status": status.rawValue,
-            "decibels": decibels.map { $0 as Any } ?? NSNull(),
-            "unit": unit.map { $0 as Any } ?? NSNull(),
-            "weighting": weighting.map { $0 as Any } ?? NSNull(),
-            "timeWeighting": timeWeighting.map { $0 as Any } ?? NSNull(),
-            "overRange": overRange,
-            "underRange": underRange,
-            "recording": recording,
-            "recordingId": recordingId.map { $0 as Any } ?? NSNull(),
-            "recordingType": recordingType.map { $0 as Any } ?? NSNull(),
-            "simulated": simulated,
-            "lastMeasurementAt": iso(lastMeasurementAt),
-            "timestamp": iso(timestamp),
+
+        func string(_ s: String?) -> String {
+            guard let s = s else { return "null" }
+            var out = "\""
+            for ch in s.unicodeScalars {
+                switch ch {
+                case "\"": out += "\\\""
+                case "\\": out += "\\\\"
+                case let c where c.value < 0x20: out += String(format: "\\u%04x", c.value)
+                default: out.unicodeScalars.append(ch)
+                }
+            }
+            return out + "\""
+        }
+        func bool(_ b: Bool) -> String { b ? "true" : "false" }
+
+        let fields: [(String, String)] = [
+            ("available", bool(available)),
+            ("connected", bool(connected)),
+            ("decibels", decibels.map { String(format: "%.1f", $0) } ?? "null"),
+            ("lastMeasurementAt", string(lastMeasurementAt.map { f.string(from: $0) })),
+            ("overRange", bool(overRange)),
+            ("recording", bool(recording)),
+            ("recordingId", string(recordingId)),
+            ("recordingType", string(recordingType)),
+            ("simulated", bool(simulated)),
+            ("status", string(status.rawValue)),
+            ("timeWeighting", string(timeWeighting)),
+            ("timestamp", string(f.string(from: timestamp))),
+            ("underRange", bool(underRange)),
+            ("unit", string(unit)),
+            ("weighting", string(weighting)),
         ]
-        return (try? JSONSerialization.data(withJSONObject: object, options: [.sortedKeys])) ?? Data("{}".utf8)
+        return Data(("{" + fields.map { "\"\($0.0)\":\($0.1)" }.joined(separator: ",") + "}").utf8)
     }
 }
 
