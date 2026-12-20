@@ -22,6 +22,10 @@ public struct LocalServerStatus: Equatable {
     public var port: UInt16?
     public var allowNetwork: Bool
 
+    public init(state: State, port: UInt16?, allowNetwork: Bool) {
+        self.state = state; self.port = port; self.allowNetwork = allowNetwork
+    }
+
     public var isRunning: Bool { state == .running }
     public var displayURL: String? { port.map { "http://127.0.0.1:\($0)/display" } }
     public var apiURL: String? { port.map { "http://127.0.0.1:\($0)/api/current" } }
