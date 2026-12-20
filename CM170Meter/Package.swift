@@ -9,13 +9,17 @@ var targets: [Target] = [
     // SQLite-backed RecordingStore.
     .target(name: "CM170Data", dependencies: ["CM170Core"]),
 
+    // Local HTTP server: JSON API + live display page. Reads from a hub; never touches USB.
+    .target(name: "CM170Server", dependencies: ["CM170Core"]),
+
     // macOS-only: IOKit HID transport that plugs into CM170Core.
     .target(name: "CM170HID", dependencies: ["CM170Core"]),
 
     // macOS-only: menu bar app (AppKit status item + NSPopover + SwiftUI content).
-    .executableTarget(name: "CM170Meter", dependencies: ["CM170Core", "CM170Data", "CM170HID"]),
+    .executableTarget(name: "CM170Meter", dependencies: ["CM170Core", "CM170Data", "CM170HID", "CM170Server"]),
 
     .testTarget(name: "CM170CoreTests", dependencies: ["CM170Core"]),
+    .testTarget(name: "CM170ServerTests", dependencies: ["CM170Server", "CM170Core", "CM170Data"]),
     .testTarget(name: "CM170DataTests", dependencies: ["CM170Data", "CM170Core"]),
 ]
 

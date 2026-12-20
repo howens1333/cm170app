@@ -24,12 +24,12 @@ public final class SQLiteRecordingStore: RecordingStore {
     private var db: OpaquePointer?
     private let lock = NSRecursiveLock()
 
-    public static func defaultURL() throws -> URL {
+    public static func defaultURL(fileName: String = "recordings.sqlite") throws -> URL {
         let base = try FileManager.default.url(for: .applicationSupportDirectory, in: .userDomainMask,
                                                appropriateFor: nil, create: true)
         let dir = base.appendingPathComponent("CM170 Meter", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        return dir.appendingPathComponent("recordings.sqlite")
+        return dir.appendingPathComponent(fileName)
     }
 
     public init(path: String) throws {

@@ -54,6 +54,54 @@ jobs:
           } 2>&1 | tee ci-logs/smoke.log
           grep -q "APP STILL RUNNING" ci-logs/smoke.log
 
+      - name: Smoke test local server (real app, simulated meter)
+        continue-on-error: true
+        run: |
+          APP="CM170Meter/build/CM170 Meter.app"
+          {
+            echo "== launch with simulated meter"
+            "$APP/Contents/MacOS/CM170Meter" --simulate &
+            PID=$!
+            sleep 7
+            kill -0 $PID 2>/dev/null && echo "APP RUNNING: OK" || echo "APP EXITED: FAIL"
+            echo "== listening sockets (expect 127.0.0.1 only, not *)"
+            lsof -nP -iTCP:8170 -sTCP:LISTEN || echo "nothing listening: FAIL"
+            echo "== /api/current"
+            curl -s -m 5 http://127.0.0.1:8170/api/current | tee /tmp/current.json; echo
+            python3 - <<'PY'
+          import json
+          d = json.load(open("/tmp/current.json"))
+          ok = d["connected"] is True and isinstance(d["decibels"], float) and 40 <= d["decibels"] <= 100 and d["simulated"] is True
+          print("API LIVE VALUE CHECK:", "OK" if ok else "FAIL", d["decibels"])
+          PY
+            echo "== value changes over time"
+            for i in 1 2 3 4 5 6; do curl -s -m 3 http://127.0.0.1:8170/api/current | python3 -c "import sys,json; print(json.load(sys.stdin)['decibels'])"; sleep 1; done
+            echo "== /display"
+            curl -s -m 5 -i http://127.0.0.1:8170/display | head -12
+            echo "== /api/events (3 s)"
+            curl -s -m 3 -N http://127.0.0.1:8170/api/events | head -c 700 || true
+            echo
+            echo "== wrong Host header must be refused"
+            curl -s -m 5 -o /dev/null -w "%{http_code}\n" -H "Host: evil.example.com" http://127.0.0.1:8170/api/current
+            echo "== unknown path / bad method"
+            curl -s -m 5 -o /dev/null -w "%{http_code} " http://127.0.0.1:8170/api/history
+            curl -s -m 5 -o /dev/null -w "%{http_code}\n" -X POST http://127.0.0.1:8170/api/current
+            kill $PID 2>/dev/null || true
+            sleep 1
+            echo "== after quit: port released"
+            lsof -nP -iTCP:8170 -sTCP:LISTEN && echo "STILL LISTENING: FAIL" || echo "PORT RELEASED: OK"
+            echo "== port already taken: app must stay up"
+            python3 -c "import socket,time; s=socket.socket(); s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1); s.bind(('127.0.0.1',8170)); s.listen(); time.sleep(9)" &
+            HOLD=$!
+            sleep 1
+            "$APP/Contents/MacOS/CM170Meter" --simulate &
+            PID2=$!
+            sleep 5
+            kill -0 $PID2 2>/dev/null && echo "APP SURVIVED PORT CONFLICT: OK" || echo "APP CRASHED ON PORT CONFLICT: FAIL"
+            kill $PID2 $HOLD 2>/dev/null || true
+          } 2>&1 | tee ci-logs/server-smoke.log
+          ! grep -q "FAIL" ci-logs/server-smoke.log
+
       - name: Verify app bundle
         run: |
           APP="CM170Meter/build/CM170 Meter.app"

@@ -8,6 +8,7 @@ struct PopoverView: View {
 
     @ObservedObject var model: MeterModel
     let openHistory: () -> Void
+    let openSettings: () -> Void
 
     var body: some View {
         VStack(spacing: 10) {
@@ -27,6 +28,8 @@ struct PopoverView: View {
                 statusLabel
                 Spacer()
                 Button("History…") { openHistory() }
+                Button(action: openSettings) { Image(systemName: "gearshape") }
+                    .help("Settings")
                 Button("Quit") { NSApp.terminate(nil) }
                     .keyboardShortcut("q")
             }

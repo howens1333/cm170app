@@ -29,6 +29,8 @@ public final class MeterMonitor {
     }
 
     public var onStateChange: ((MeterState) -> Void)?
+    /// Called on every successful poll, even when the value is unchanged (so consumers know the data is fresh).
+    public var onReading: ((MeterReading) -> Void)?
 
     private let provider: HIDDeviceProvider
     private let timing: Timing
@@ -136,6 +138,7 @@ public final class MeterMonitor {
         do {
             let reading = try session.readMeasurement()
             failures = 0
+            onReading?(reading)
             publish(.live(reading))
         } catch TransportError.disconnected {
             log?("disconnected during read")

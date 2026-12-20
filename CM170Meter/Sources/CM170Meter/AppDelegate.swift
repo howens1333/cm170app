@@ -5,11 +5,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private let model = MeterModel()
     private var statusItemController: StatusItemController?
     private var historyWindow: HistoryWindowController?
+    private var settingsWindow: SettingsWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         let history = HistoryWindowController(model: model)
         historyWindow = history
-        statusItemController = StatusItemController(model: model, openHistory: { history.show() })
+        let settings = SettingsWindowController(model: model)
+        settingsWindow = settings
+        statusItemController = StatusItemController(model: model, openHistory: { history.show() },
+                                                    openSettings: { settings.show() })
         model.start()
 
         // First launch: register as a login item so the Sunday schedule works unattended.

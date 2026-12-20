@@ -12,13 +12,12 @@ final class StatusItemController: NSObject {
     private var subscription: AnyCancellable?
     private let font = NSFont.monospacedDigitSystemFont(ofSize: NSFont.systemFontSize, weight: .regular)
 
-    init(model: MeterModel, openHistory: @escaping () -> Void) {
+    init(model: MeterModel, openHistory: @escaping () -> Void, openSettings: @escaping () -> Void) {
         super.init()
 
-        let root = PopoverView(model: model, openHistory: { [weak self] in
-            self?.popover.performClose(nil)
-            openHistory()
-        })
+        let root = PopoverView(model: model,
+                               openHistory: { [weak self] in self?.popover.performClose(nil); openHistory() },
+                               openSettings: { [weak self] in self?.popover.performClose(nil); openSettings() })
         popover.behavior = .transient            // closes when you click elsewhere
         popover.contentSize = NSSize(width: PopoverView.size.width, height: PopoverView.size.height)
         popover.contentViewController = NSHostingController(rootView: root)
