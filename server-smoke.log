@@ -1,0 +1,46 @@
+== launch with simulated meter
+APP RUNNING: OK
+== listening sockets (expect 127.0.0.1 only, not *)
+COMMAND    PID   USER   FD   TYPE             DEVICE SIZE/OFF NODE NAME
+CM170Mete 4377 runner    6u  IPv4 0x5d6b62ce365041bd      0t0  TCP 127.0.0.1:8170 (LISTEN)
+CM170Mete 4377 runner    7u  IPv6 0x477052ee58f968f3      0t0  TCP [::1]:8170 (LISTEN)
+== /api/current
+{"available":true,"connected":true,"decibels":80.7,"lastMeasurementAt":"2026-12-20T12:14:31Z","overRange":false,"recording":true,"recordingId":"5B6F55BC-C195-4F5D-8B9C-4A4D240AAA58","recordingType":"scheduled","simulated":true,"status":"live","timeWeighting":"FAST","timestamp":"2026-12-20T12:14:32Z","underRange":false,"unit":"dBA","weighting":"A"}
+API LIVE VALUE CHECK: OK 80.7
+== value changes over time
+79.1
+80.5
+80.7
+73.4
+75.8
+66.4
+== /display
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=utf-8
+Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors *
+Content-Length: 6140
+Cache-Control: no-store
+X-Content-Type-Options: nosniff
+Referrer-Policy: no-referrer
+Connection: close
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+== /api/events (3 s)
+retry: 2000
+
+event: reading
+data: {"available":true,"connected":true,"decibels":67.2,"lastMeasurementAt":"2026-12-20T12:14:38Z","overRange":false,"recording":true,"recordingId":"5B6F55BC-C195-4F5D-8B9C-4A4D240AAA58","recordingType":"scheduled","simulated":true,"status":"live","timeWeighting":"FAST","timestamp":"2026-12-20T12:14:38Z","underRange":false,"unit":"dBA","weighting":"A"}
+
+event: reading
+data: {"available":true,"connected":true,"decibels":68.0,"lastMeasurementAt":"2026-12-20T12:14:39Z","overRange":false,"recording":true,"recordingId":"5B6F55BC-C195-4F5D-8B9C-4A4D240AAA58","recordingType":"scheduled","simulated":true,"status":"live","timeWeighting":"FAST","timestamp":"2026-12-20T12:1
+== wrong Host header must be refused
+403
+== unknown path / bad method
+404 405
+/Users/runner/work/_temp/71496ab4-7953-4b92-a942-c69256f17c7d.sh: line 43:  4377 Terminated: 15          "$APP/Contents/MacOS/CM170Meter" --simulate
+== after quit: port released
+PORT RELEASED: OK
+== port already taken: app must stay up
+APP SURVIVED PORT CONFLICT: OK

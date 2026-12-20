@@ -1,0 +1,283 @@
+Building for debugging...
+[0/17] /Users/runner/work/cm170app/cm170app/CM170Meter/.build/arm64-apple-macosx/debug/CM170MeterPackageTests.derived/runner.swift
+[0/17] Write sources
+[4/17] Write CM170Meter-entitlement.plist
+[4/17] Write sources
+[11/17] Write swift-version-7974D3F7F03D5E95.txt
+[13/26] Compiling CM170Core MeterReading.swift
+[14/26] Compiling CM170Core MeterSession.swift
+[15/26] Compiling CM170Core Protocol.swift
+[16/26] Compiling CM170Core Recording.swift
+[17/26] Emitting module CM170Core
+[18/26] Compiling CM170Core CSVExport.swift
+[19/26] Compiling CM170Core HIDTransport.swift
+[20/26] Compiling CM170Core HTUSBLink.swift
+[21/26] Compiling CM170Core MeterMonitor.swift
+[22/30] Compiling CM170Core RecordingEngine.swift
+[23/30] Compiling CM170Core Simulator.swift
+[24/30] Compiling CM170Core Statistics.swift
+[25/30] Compiling CM170Core WeeklySchedule.swift
+[26/40] Emitting module CM170HID
+[27/40] Compiling CM170HID IOHIDTransport.swift
+[28/40] Compiling CM170HID IOHIDDeviceProvider.swift
+[29/43] Emitting module CM170Server
+[30/45] Emitting module CM170Data
+[31/45] Compiling CM170Data SQLiteRecordingStore.swift
+[32/48] Compiling CM170Server DisplayPage.swift
+[33/48] Compiling CM170Server HTTP.swift
+[34/48] Compiling CM170Server LiveSnapshot.swift
+[35/48] Compiling CM170Server LocalServer.swift
+[36/48] Compiling CM170Server NetworkAddresses.swift
+[37/48] Compiling CM170Server SocketServer.swift
+[38/51] Compiling CM170CoreTests FakeDevice.swift
+[39/52] Compiling CM170DataTests StoreTests.swift
+[40/52] Compiling CM170CoreTests RecordingLogicTests.swift
+[41/52] Emitting module CM170CoreTests
+[42/52] Compiling CM170CoreTests CoreTests.swift
+[43/52] Emitting module CM170DataTests
+[44/52] Compiling CM170DataTests EngineTests.swift
+[45/52] Compiling CM170ServerTests EndToEndTests.swift
+[46/52] Emitting module CM170ServerTests
+[47/52] Compiling CM170ServerTests ServerTests.swift
+[48/63] Compiling CM170MeterPackageTests runner.swift
+[49/63] Emitting module CM170MeterPackageTests
+[49/63] Write Objects.LinkFileList
+[50/63] Linking CM170MeterPackageTests
+[52/63] Compiling CM170Meter AppDelegate.swift
+[53/63] Compiling CM170Meter HistoryModel.swift
+[54/63] Compiling CM170Meter HistoryView.swift
+[55/63] Compiling CM170Meter HistoryWindowController.swift
+[56/67] Emitting module CM170Meter
+[57/67] Compiling CM170Meter LoginItem.swift
+[58/67] Compiling CM170Meter MeterModel.swift
+[59/67] Compiling CM170Meter PopoverView.swift
+[60/67] Compiling CM170Meter Probe.swift
+[61/67] Compiling CM170Meter SettingsView.swift
+[62/67] Compiling CM170Meter SettingsWindowController.swift
+[63/67] Compiling CM170Meter StatusItemController.swift
+[64/67] Compiling CM170Meter main.swift
+[64/67] Write Objects.LinkFileList
+[65/67] Linking CM170Meter
+[66/67] Applying CM170Meter
+Build complete! (48.32s)
+Test Suite 'All tests' started at 2026-12-20 12:13:14.264.
+Test Suite 'CM170MeterPackageTests.xctest' started at 2026-12-20 12:13:14.266.
+Test Suite 'CSVTests' started at 2026-12-20 12:13:14.266.
+Test Case '-[CM170CoreTests.CSVTests testCSVUsesActualTimestampsAndIncludesSummary]' started.
+Test Case '-[CM170CoreTests.CSVTests testCSVUsesActualTimestampsAndIncludesSummary]' passed (0.005 seconds).
+Test Case '-[CM170CoreTests.CSVTests testEscaping]' started.
+Test Case '-[CM170CoreTests.CSVTests testEscaping]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.CSVTests testSummaryLongerThanDataStillExportsEveryRow]' started.
+Test Case '-[CM170CoreTests.CSVTests testSummaryLongerThanDataStillExportsEveryRow]' passed (0.001 seconds).
+Test Suite 'CSVTests' passed at 2026-12-20 12:13:14.273.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.007 (0.007) seconds
+Test Suite 'EndToEndTests' started at 2026-12-20 12:13:14.273.
+Test Case '-[CM170ServerTests.EndToEndTests testLiveReadingsRecordingAndAPIShareOneUSBPipeline]' started.
+Test Case '-[CM170ServerTests.EndToEndTests testLiveReadingsRecordingAndAPIShareOneUSBPipeline]' passed (1.925 seconds).
+Test Suite 'EndToEndTests' passed at 2026-12-20 12:13:16.199.
+	 Executed 1 test, with 0 failures (0 unexpected) in 1.925 (1.926) seconds
+Test Suite 'EngineTests' started at 2026-12-20 12:13:16.199.
+Test Case '-[CM170DataTests.EngineTests testCadenceRestartsAfterLongGapInsteadOfBursting]' started.
+Test Case '-[CM170DataTests.EngineTests testCadenceRestartsAfterLongGapInsteadOfBursting]' passed (0.015 seconds).
+Test Case '-[CM170DataTests.EngineTests testCrashRecoveryFinalizesStaleOrManualSessionsAtLastSample]' started.
+Test Case '-[CM170DataTests.EngineTests testCrashRecoveryFinalizesStaleOrManualSessionsAtLastSample]' passed (0.013 seconds).
+Test Case '-[CM170DataTests.EngineTests testCrashRecoveryResumesRecentScheduledSession]' started.
+Test Case '-[CM170DataTests.EngineTests testCrashRecoveryResumesRecentScheduledSession]' passed (0.020 seconds).
+Test Case '-[CM170DataTests.EngineTests testGracefulQuitFinalizesAndRelaunchInWindowStartsNewScheduledSession]' started.
+Test Case '-[CM170DataTests.EngineTests testGracefulQuitFinalizesAndRelaunchInWindowStartsNewScheduledSession]' passed (0.014 seconds).
+Test Case '-[CM170DataTests.EngineTests testLiveMonitoringDoesNotNeedRecordingAndNothingIsStoredWhenIdle]' started.
+Test Case '-[CM170DataTests.EngineTests testLiveMonitoringDoesNotNeedRecordingAndNothingIsStoredWhenIdle]' passed (0.008 seconds).
+Test Case '-[CM170DataTests.EngineTests testManualRecordingRunningWhenWindowOpensIsNotDuplicatedOrConverted]' started.
+Test Case '-[CM170DataTests.EngineTests testManualRecordingRunningWhenWindowOpensIsNotDuplicatedOrConverted]' passed (0.012 seconds).
+Test Case '-[CM170DataTests.EngineTests testManualRecordingSamplesEveryFiveSecondsWithExactTimestamps]' started.
+Test Case '-[CM170DataTests.EngineTests testManualRecordingSamplesEveryFiveSecondsWithExactTimestamps]' passed (0.011 seconds).
+Test Case '-[CM170DataTests.EngineTests testManualStartAfterStoppingInsideWindowIsAllowed]' started.
+Test Case '-[CM170DataTests.EngineTests testManualStartAfterStoppingInsideWindowIsAllowed]' passed (0.011 seconds).
+Test Case '-[CM170DataTests.EngineTests testManualStartDuringScheduledRecordingDoesNotCreateSecondSession]' started.
+Test Case '-[CM170DataTests.EngineTests testManualStartDuringScheduledRecordingDoesNotCreateSecondSession]' passed (0.009 seconds).
+Test Case '-[CM170DataTests.EngineTests testMissedStartWhenLaunchedMidWindowStartsImmediately]' started.
+Test Case '-[CM170DataTests.EngineTests testMissedStartWhenLaunchedMidWindowStartsImmediately]' passed (0.012 seconds).
+Test Case '-[CM170DataTests.EngineTests testNoSamplesAreInventedWhileMeterIsUnavailable]' started.
+Test Case '-[CM170DataTests.EngineTests testNoSamplesAreInventedWhileMeterIsUnavailable]' passed (0.009 seconds).
+Test Case '-[CM170DataTests.EngineTests testNoScheduledRecordingWhenLaunchedAfterWindow]' started.
+Test Case '-[CM170DataTests.EngineTests testNoScheduledRecordingWhenLaunchedAfterWindow]' passed (0.010 seconds).
+Test Case '-[CM170DataTests.EngineTests testScheduledRecordingStartsAt6AMAndEndsAt1PMExactly]' started.
+Test Case '-[CM170DataTests.EngineTests testScheduledRecordingStartsAt6AMAndEndsAt1PMExactly]' passed (0.013 seconds).
+Test Case '-[CM170DataTests.EngineTests testScheduleToggleIsPersistedAndStopsScheduledRecording]' started.
+Test Case '-[CM170DataTests.EngineTests testScheduleToggleIsPersistedAndStopsScheduledRecording]' passed (0.013 seconds).
+Test Case '-[CM170DataTests.EngineTests testStatisticsComeFromStoredSamples]' started.
+Test Case '-[CM170DataTests.EngineTests testStatisticsComeFromStoredSamples]' passed (0.019 seconds).
+Test Case '-[CM170DataTests.EngineTests testStoppingDuringWindowKeepsScheduleQuietForRestOfThatWindowAndSurvivesRelaunch]' started.
+Test Case '-[CM170DataTests.EngineTests testStoppingDuringWindowKeepsScheduleQuietForRestOfThatWindowAndSurvivesRelaunch]' passed (0.014 seconds).
+Test Suite 'EngineTests' passed at 2026-12-20 12:13:16.407.
+	 Executed 16 tests, with 0 failures (0 unexpected) in 0.203 (0.208) seconds
+Test Suite 'FramingTests' started at 2026-12-20 12:13:16.407.
+Test Case '-[CM170CoreTests.FramingTests testControlReport]' started.
+Test Case '-[CM170CoreTests.FramingTests testControlReport]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.FramingTests testInputPayloadExtraction]' started.
+Test Case '-[CM170CoreTests.FramingTests testInputPayloadExtraction]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.FramingTests testOutputChunkingMatchesWindowsDLL]' started.
+Test Case '-[CM170CoreTests.FramingTests testOutputChunkingMatchesWindowsDLL]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.FramingTests testPollFrameBytes]' started.
+Test Case '-[CM170CoreTests.FramingTests testPollFrameBytes]' passed (0.000 seconds).
+Test Suite 'FramingTests' passed at 2026-12-20 12:13:16.409.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
+Test Suite 'HubTests' started at 2026-12-20 12:13:16.409.
+Test Case '-[CM170ServerTests.HubTests testJSONFormattingIsExactAndPlatformIndependent]' started.
+Test Case '-[CM170ServerTests.HubTests testJSONFormattingIsExactAndPlatformIndependent]' passed (0.001 seconds).
+Test Case '-[CM170ServerTests.HubTests testJSONShape]' started.
+Test Case '-[CM170ServerTests.HubTests testJSONShape]' passed (0.002 seconds).
+Test Case '-[CM170ServerTests.HubTests testLiveThenDisconnectedDropsTheNumber]' started.
+Test Case '-[CM170ServerTests.HubTests testLiveThenDisconnectedDropsTheNumber]' passed (0.001 seconds).
+Test Case '-[CM170ServerTests.HubTests testNothingIsFabricatedBeforeAnyReading]' started.
+Test Case '-[CM170ServerTests.HubTests testNothingIsFabricatedBeforeAnyReading]' passed (0.000 seconds).
+Test Case '-[CM170ServerTests.HubTests testRecordingInfoAndFlags]' started.
+Test Case '-[CM170ServerTests.HubTests testRecordingInfoAndFlags]' passed (0.000 seconds).
+Test Case '-[CM170ServerTests.HubTests testStaleReadingsAreNotServed]' started.
+Test Case '-[CM170ServerTests.HubTests testStaleReadingsAreNotServed]' passed (0.000 seconds).
+Test Case '-[CM170ServerTests.HubTests testSubscribersOnlyHearAboutRealChanges]' started.
+Test Case '-[CM170ServerTests.HubTests testSubscribersOnlyHearAboutRealChanges]' passed (0.000 seconds).
+Test Suite 'HubTests' passed at 2026-12-20 12:13:16.415.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.005 (0.006) seconds
+Test Suite 'MonitorTests' started at 2026-12-20 12:13:16.415.
+Test Case '-[CM170CoreTests.MonitorTests testAccessDeniedIsReported]' started.
+Test Case '-[CM170CoreTests.MonitorTests testAccessDeniedIsReported]' passed (0.118 seconds).
+Test Case '-[CM170CoreTests.MonitorTests testDisconnectedWhenNothingPlugged]' started.
+Test Case '-[CM170CoreTests.MonitorTests testDisconnectedWhenNothingPlugged]' passed (0.050 seconds).
+Test Case '-[CM170CoreTests.MonitorTests testMeterPoweredOffThenBackOn]' started.
+Test Case '-[CM170CoreTests.MonitorTests testMeterPoweredOffThenBackOn]' passed (0.555 seconds).
+Test Case '-[CM170CoreTests.MonitorTests testPlugInShowsLiveReadingsThenUnplugAndReplug]' started.
+Test Case '-[CM170CoreTests.MonitorTests testPlugInShowsLiveReadingsThenUnplugAndReplug]' passed (0.190 seconds).
+Test Suite 'MonitorTests' passed at 2026-12-20 12:13:17.330.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 0.914 (0.915) seconds
+Test Suite 'ParserTests' started at 2026-12-20 12:13:17.330.
+Test Case '-[CM170ServerTests.ParserTests testIncompleteAndRejections]' started.
+Test Case '-[CM170ServerTests.ParserTests testIncompleteAndRejections]' passed (0.002 seconds).
+Test Case '-[CM170ServerTests.ParserTests testLoopbackHostCheck]' started.
+Test Case '-[CM170ServerTests.ParserTests testLoopbackHostCheck]' passed (0.000 seconds).
+Test Case '-[CM170ServerTests.ParserTests testParsesRequestAndQuery]' started.
+Test Case '-[CM170ServerTests.ParserTests testParsesRequestAndQuery]' passed (0.000 seconds).
+Test Suite 'ParserTests' passed at 2026-12-20 12:13:17.334.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'ReadingTests' started at 2026-12-20 12:13:17.334.
+Test Case '-[CM170CoreTests.ReadingTests testDecibelDecoding]' started.
+Test Case '-[CM170CoreTests.ReadingTests testDecibelDecoding]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.ReadingTests testFlags]' started.
+Test Case '-[CM170CoreTests.ReadingTests testFlags]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.ReadingTests testRejectsBadFrames]' started.
+Test Case '-[CM170CoreTests.ReadingTests testRejectsBadFrames]' passed (0.000 seconds).
+Test Suite 'ReadingTests' passed at 2026-12-20 12:13:17.335.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'SQLiteStoreTests' started at 2026-12-20 12:13:17.335.
+Test Case '-[CM170DataTests.SQLiteStoreTests testDatabaseRefusesTwoRecordingsInProgress]' started.
+Test Case '-[CM170DataTests.SQLiteStoreTests testDatabaseRefusesTwoRecordingsInProgress]' passed (0.019 seconds).
+Test Case '-[CM170DataTests.SQLiteStoreTests testDataSurvivesReopeningTheDatabase]' started.
+Test Case '-[CM170DataTests.SQLiteStoreTests testDataSurvivesReopeningTheDatabase]' passed (0.015 seconds).
+Test Case '-[CM170DataTests.SQLiteStoreTests testListIsNewestFirst]' started.
+Test Case '-[CM170DataTests.SQLiteStoreTests testListIsNewestFirst]' passed (0.020 seconds).
+Test Case '-[CM170DataTests.SQLiteStoreTests testRoundTripAndOrdering]' started.
+Test Case '-[CM170DataTests.SQLiteStoreTests testRoundTripAndOrdering]' passed (0.015 seconds).
+Test Case '-[CM170DataTests.SQLiteStoreTests testSettingsInsertUpdateDelete]' started.
+Test Case '-[CM170DataTests.SQLiteStoreTests testSettingsInsertUpdateDelete]' passed (0.009 seconds).
+Test Suite 'SQLiteStoreTests' passed at 2026-12-20 12:13:17.415.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.078 (0.080) seconds
+Test Suite 'ScheduleTests' started at 2026-12-20 12:13:17.415.
+Test Case '-[CM170CoreTests.ScheduleTests testCodableRoundTripAndSummary]' started.
+Test Case '-[CM170CoreTests.ScheduleTests testCodableRoundTripAndSummary]' passed (0.001 seconds).
+Test Case '-[CM170CoreTests.ScheduleTests testFollowsLocalTimeAcrossDaylightSavingChange]' started.
+Test Case '-[CM170CoreTests.ScheduleTests testFollowsLocalTimeAcrossDaylightSavingChange]' passed (0.001 seconds).
+Test Case '-[CM170CoreTests.ScheduleTests testNextWindowStart]' started.
+Test Case '-[CM170CoreTests.ScheduleTests testNextWindowStart]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.ScheduleTests testSundayWindowBoundaries]' started.
+Test Case '-[CM170CoreTests.ScheduleTests testSundayWindowBoundaries]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.ScheduleTests testUsesTheMacsTimeZone]' started.
+Test Case '-[CM170CoreTests.ScheduleTests testUsesTheMacsTimeZone]' passed (0.000 seconds).
+Test Suite 'ScheduleTests' passed at 2026-12-20 12:13:17.419.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.003 (0.004) seconds
+Test Suite 'ServerEndpointTests' started at 2026-12-20 12:13:17.419.
+Test Case '-[CM170ServerTests.ServerEndpointTests testCurrentReturnsActualState]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testCurrentReturnsActualState]' passed (0.004 seconds).
+Test Case '-[CM170ServerTests.ServerEndpointTests testDisplayIsSelfContainedHTML]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testDisplayIsSelfContainedHTML]' passed (0.002 seconds).
+Test Case '-[CM170ServerTests.ServerEndpointTests testExtensibleRouter]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testExtensibleRouter]' passed (0.001 seconds).
+Test Case '-[CM170ServerTests.ServerEndpointTests testHandlesManyRequests]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testHandlesManyRequests]' passed (0.085 seconds).
+Test Case '-[CM170ServerTests.ServerEndpointTests testHeadHasNoBody]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testHeadHasNoBody]' passed (0.002 seconds).
+Test Case '-[CM170ServerTests.ServerEndpointTests testHostHeaderIsValidatedInLoopbackMode]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testHostHeaderIsValidatedInLoopbackMode]' passed (0.002 seconds).
+Test Case '-[CM170ServerTests.ServerEndpointTests testNoCORSHeadersSoOtherWebsitesCannotReadIt]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testNoCORSHeadersSoOtherWebsitesCannotReadIt]' passed (0.001 seconds).
+Test Case '-[CM170ServerTests.ServerEndpointTests testSlowClientsAreDroppedWithoutBlockingOthers]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testSlowClientsAreDroppedWithoutBlockingOthers]' passed (1.043 seconds).
+Test Case '-[CM170ServerTests.ServerEndpointTests testUnknownPathsMethodsAndGarbage]' started.
+Test Case '-[CM170ServerTests.ServerEndpointTests testUnknownPathsMethodsAndGarbage]' passed (0.003 seconds).
+Test Suite 'ServerEndpointTests' passed at 2026-12-20 12:13:18.566.
+	 Executed 9 tests, with 0 failures (0 unexpected) in 1.144 (1.146) seconds
+Test Suite 'ServerLifecycleTests' started at 2026-12-20 12:13:18.566.
+Test Case '-[CM170ServerTests.ServerLifecycleTests testBindsToLocalhostOnlyByDefault]' started.
+Test Case '-[CM170ServerTests.ServerLifecycleTests testBindsToLocalhostOnlyByDefault]' passed (0.002 seconds).
+Test Case '-[CM170ServerTests.ServerLifecycleTests testDisabledAndInvalidConfigurations]' started.
+Test Case '-[CM170ServerTests.ServerLifecycleTests testDisabledAndInvalidConfigurations]' passed (0.000 seconds).
+Test Case '-[CM170ServerTests.ServerLifecycleTests testNetworkAccessIsOptInAndHostCheckRelaxes]' started.
+Test Case '-[CM170ServerTests.ServerLifecycleTests testNetworkAccessIsOptInAndHostCheckRelaxes]' passed (0.002 seconds).
+Test Case '-[CM170ServerTests.ServerLifecycleTests testPortInUseFailsGracefully]' started.
+Test Case '-[CM170ServerTests.ServerLifecycleTests testPortInUseFailsGracefully]' passed (0.001 seconds).
+Test Case '-[CM170ServerTests.ServerLifecycleTests testReapplyingSameConfigurationKeepsTheServer]' started.
+Test Case '-[CM170ServerTests.ServerLifecycleTests testReapplyingSameConfigurationKeepsTheServer]' passed (0.000 seconds).
+Test Case '-[CM170ServerTests.ServerLifecycleTests testStatusURLs]' started.
+Test Case '-[CM170ServerTests.ServerLifecycleTests testStatusURLs]' passed (0.001 seconds).
+Test Case '-[CM170ServerTests.ServerLifecycleTests testStopClosesThePortAndCanRestart]' started.
+Test Case '-[CM170ServerTests.ServerLifecycleTests testStopClosesThePortAndCanRestart]' passed (0.002 seconds).
+Test Suite 'ServerLifecycleTests' passed at 2026-12-20 12:13:18.575.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.008 (0.009) seconds
+Test Suite 'ServerStreamTests' started at 2026-12-20 12:13:18.575.
+Test Case '-[CM170ServerTests.ServerStreamTests testStaleReadingsPushedToStreamsWithoutNewData]' started.
+Test Case '-[CM170ServerTests.ServerStreamTests testStaleReadingsPushedToStreamsWithoutNewData]' passed (1.112 seconds).
+Test Case '-[CM170ServerTests.ServerStreamTests testStreamLimit]' started.
+Test Case '-[CM170ServerTests.ServerStreamTests testStreamLimit]' passed (0.010 seconds).
+Test Case '-[CM170ServerTests.ServerStreamTests testStreamSendsCurrentStateThenUpdatesAndCleansUp]' started.
+Test Case '-[CM170ServerTests.ServerStreamTests testStreamSendsCurrentStateThenUpdatesAndCleansUp]' passed (0.084 seconds).
+Test Case '-[CM170ServerTests.ServerStreamTests testStreamSendsKeepAlivePings]' started.
+Test Case '-[CM170ServerTests.ServerStreamTests testStreamSendsKeepAlivePings]' passed (1.120 seconds).
+Test Suite 'ServerStreamTests' passed at 2026-12-20 12:13:20.902.
+	 Executed 4 tests, with 0 failures (0 unexpected) in 2.326 (2.327) seconds
+Test Suite 'SessionTests' started at 2026-12-20 12:13:20.902.
+Test Case '-[CM170CoreTests.SessionTests testFullExchangeAgainstFakeDevice]' started.
+Test Case '-[CM170CoreTests.SessionTests testFullExchangeAgainstFakeDevice]' passed (0.001 seconds).
+Test Case '-[CM170CoreTests.SessionTests testIdentifyReturnsModelBytes]' started.
+Test Case '-[CM170CoreTests.SessionTests testIdentifyReturnsModelBytes]' passed (0.001 seconds).
+Test Case '-[CM170CoreTests.SessionTests testNeverSendsEraseOrQuit]' started.
+Test Case '-[CM170CoreTests.SessionTests testNeverSendsEraseOrQuit]' passed (0.001 seconds).
+Test Case '-[CM170CoreTests.SessionTests testRetriesTransientFeatureFailure]' started.
+Test Case '-[CM170CoreTests.SessionTests testRetriesTransientFeatureFailure]' passed (0.023 seconds).
+Test Case '-[CM170CoreTests.SessionTests testTimeoutWhenMeterSilent]' started.
+Test Case '-[CM170CoreTests.SessionTests testTimeoutWhenMeterSilent]' passed (0.097 seconds).
+Test Suite 'SessionTests' passed at 2026-12-20 12:13:21.026.
+	 Executed 5 tests, with 0 failures (0 unexpected) in 0.123 (0.124) seconds
+Test Suite 'StatisticsTests' started at 2026-12-20 12:13:21.026.
+Test Case '-[CM170CoreTests.StatisticsTests testDurationFormatting]' started.
+Test Case '-[CM170CoreTests.StatisticsTests testDurationFormatting]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.StatisticsTests testEmptyRecordingHasNoStatistics]' started.
+Test Case '-[CM170CoreTests.StatisticsTests testEmptyRecordingHasNoStatistics]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.StatisticsTests testLeqIsEnergyAverageNotArithmeticMean]' started.
+Test Case '-[CM170CoreTests.StatisticsTests testLeqIsEnergyAverageNotArithmeticMean]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.StatisticsTests testLeqOfConstantLevelEqualsThatLevel]' started.
+Test Case '-[CM170CoreTests.StatisticsTests testLeqOfConstantLevelEqualsThatLevel]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.StatisticsTests testMeanMedianMinMaxOddCount]' started.
+Test Case '-[CM170CoreTests.StatisticsTests testMeanMedianMinMaxOddCount]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.StatisticsTests testMedianEvenCountAveragesMiddlePair]' started.
+Test Case '-[CM170CoreTests.StatisticsTests testMedianEvenCountAveragesMiddlePair]' passed (0.000 seconds).
+Test Case '-[CM170CoreTests.StatisticsTests testMedianIsNotInputOrder]' started.
+Test Case '-[CM170CoreTests.StatisticsTests testMedianIsNotInputOrder]' passed (0.000 seconds).
+Test Suite 'StatisticsTests' passed at 2026-12-20 12:13:21.029.
+	 Executed 7 tests, with 0 failures (0 unexpected) in 0.002 (0.003) seconds
+Test Suite 'CM170MeterPackageTests.xctest' passed at 2026-12-20 12:13:21.029.
+	 Executed 83 tests, with 0 failures (0 unexpected) in 6.743 (6.764) seconds
+Test Suite 'All tests' passed at 2026-12-20 12:13:21.029.
+	 Executed 83 tests, with 0 failures (0 unexpected) in 6.743 (6.765) seconds
+◇ Test run started.
+↳ Testing Library Version: 1902
+↳ Target Platform: arm64e-apple-macos14.0
+✔ Test run with 0 tests in 0 suites passed after 0.001 seconds.

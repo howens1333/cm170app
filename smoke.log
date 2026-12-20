@@ -1,0 +1,15 @@
+== probe (expected: NOT FOUND, clean exit)
+Looking for CM170 (VID 0x04D9, PID 0xE000)…
+NOT FOUND. Check the cable and that the meter is on. (System Information > USB should list a Holtek device.)
+== launching app
+APP STILL RUNNING after 8s: OK
+== database
+total 216
+drwxr-xr-x   5 runner  staff    160 Dec 20 12:14 .
+drwx------+ 31 runner  staff    992 Dec 20 12:14 ..
+-rw-r--r--   1 runner  staff   4096 Dec 20 12:14 recordings.sqlite
+-rw-r--r--   1 runner  staff  32768 Dec 20 12:14 recordings.sqlite-shm
+-rw-r--r--   1 runner  staff  70072 Dec 20 12:14 recordings.sqlite-wal
+/Users/runner/work/_temp/e05445f7-87aa-4b9d-849f-1d4f37dab8d8.sh: line 15:  4157 Terminated: 15          "$APP/Contents/MacOS/CM170Meter"
+recordings     samples     settings
+1
