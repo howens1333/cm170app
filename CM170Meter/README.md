@@ -70,9 +70,30 @@ One sheet that opens in Excel, Numbers and Google Sheets: columns A-B are the da
 one row per stored sample, real timestamps as local `yyyy-MM-dd HH:mm:ss`); columns D-E are the summary (recording date,
 type, start, end, duration, sample count, mean, median, max, min, Leq, weighting, time zone).
 
+## Local server (API + ProPresenter display)
+
+The app hosts a small web server itself; nothing else to install or run. It starts when the app launches, stops when
+it quits, runs with every window closed, and only *reads* from the same live data the menu bar and recorder use (there is
+still exactly one USB connection). Settings: gear icon in the popover. On by default, port **8170**, this Mac only.
+
+| URL | What |
+|---|---|
+| `http://127.0.0.1:8170/display` | Live level, big text + small label, black background, no controls. For ProPresenter. |
+| `http://127.0.0.1:8170/api/current` | JSON: `connected`, `available`, `status`, `decibels` (or `null`), `unit`, `weighting`, `timeWeighting`, `overRange`, `underRange`, `recording`, `recordingId`, `recordingType`, `lastMeasurementAt`, `timestamp`, `simulated` |
+| `http://127.0.0.1:8170/api/events` | Server-Sent Events stream of the same JSON (what the display uses) |
+
+* **Never fabricated:** with no meter, or no fresh reading for 5 seconds, `decibels` is `null` and the display shows `--.-` with the reason.
+* **Display options** (add to the URL): `?bg=transparent` (or `?bg=1a1a1a`), `?color=ffcc00`, `?label=0`, `?mode=poll`.
+* **Fallback:** the display uses SSE and automatically falls back to polling `/api/current` (still local) if SSE is unavailable or keeps failing, and returns to SSE when it can.
+* **ProPresenter:** in the Stage Layout editor, add a shape, set its fill to *Web Page* and paste the display URL. Only the Stage Layout is involved; nothing touches audience slides or presentations. The stage layout renders the page wherever you size it; the number scales to fit.
+  A stage display running on *another device* (e.g. the ProPresenter Stage app on an iPad) loads the page on that device, so `127.0.0.1` won't work there: turn on "Allow other devices on my network" and use the network URL shown in Settings.
+* **Security:** loopback only by default (127.0.0.1 and ::1); in that mode requests whose `Host` isn't this machine are refused (DNS-rebinding defence); only `GET`/`HEAD`; no CORS headers (other websites can't read it); no history, recordings or settings are exposed; request size/time/connection limits; a port conflict or any server error is shown in Settings and never affects USB or recording.
+* **Development:** `CM170Meter --simulate` (or `CM170_SIMULATE=1`) swaps the USB meter for a simulated one (separate database; the API says `"simulated": true`) so you can build the ProPresenter layout without the meter attached.
+
 ## Layout
 * `Sources/CM170Core`: protocol, parsing, polling/reconnect state machine, recording engine, schedule, statistics, CSV. Pure Swift, unit tested (`swift test`).
 * `Sources/CM170Data`: SQLite storage.
+* `Sources/CM170Server`: local HTTP server, live data hub, display page.
 * `Sources/CM170HID`: IOKit HID transport (macOS only).
 * `Sources/CM170Meter`: menu bar UI (AppKit status item + NSPopover + SwiftUI) and `--probe`.
 * `PROTOCOL.md`: how the protocol was reverse engineered, with addresses.
@@ -81,10 +102,13 @@ type, start, end, duration, sample count, mean, median, max, min, Leq, weighting
 | Area | Status |
 |---|---|
 | Protocol, parsing, polling | Compiled on macOS; unit tests pass |
-| Recording engine, schedule (incl. DST, overlap, restart), SQLite, statistics, CSV | Compiled on macOS; 52 unit tests pass on macOS and Linux |
-| App launches, stays running, creates its database | Checked automatically on a macOS runner (no meter attached) |
-| Popover / History window appearance and clicking through | **Not yet looked at by a person** |
+| Recording, schedule, SQLite, statistics, CSV | Compiled on macOS; unit tests pass |
+| Local server: endpoints, SSE, security, failure handling | 83 tests pass on macOS and Linux (real sockets) |
+| Whole pipeline (simulated meter -> monitor -> recorder + server -> API) | Tested end to end |
+| Built app on a macOS runner: serves live API values, localhost-only, refuses bad Host, survives port conflict, releases port on quit | Checked automatically in CI |
+| Display page layout, live updates, polling fallback, recovery | Tested in headless Chromium (not Safari/WebKit, not ProPresenter) |
+| Display inside ProPresenter's own web renderer | **Untested** |
+| Popover / History / Settings windows appearance | **Not yet looked at by a person** |
 | Real CM170 communication | **Untested** (use `--probe`) |
-| Schedule actually firing on a Sunday, login item | **Untested in real time** |
 
 The app never sends the meter's erase command or the unexplained `Q` command (a unit test asserts only `A`/`K` are sent).
