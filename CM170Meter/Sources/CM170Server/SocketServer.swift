@@ -88,7 +88,7 @@ final class SocketServer {
     }
 
     private func makeListener(family: Int32, port: UInt16, allowNetwork: Bool) throws -> (fd: Int32, port: UInt16) {
-        let fd = socket(family, Int32(SOCK_STREAM.rawValue), 0)
+        let fd = socket(family, streamSocketType, 0)
         guard fd >= 0 else { throw SocketServerError.failed("Could not create a socket (\(String(cString: strerror(errno))))") }
         var yes: Int32 = 1
         setsockopt(fd, SOL_SOCKET, SO_REUSEADDR, &yes, socklen_t(MemoryLayout<Int32>.size))
@@ -175,6 +175,12 @@ final class SocketServer {
     fileprivate func remove(_ c: Connection) { connections[ObjectIdentifier(c)] = nil }
     fileprivate var streamCount: Int { connections.values.filter { $0.isStreaming }.count }
 }
+
+#if canImport(Darwin)
+private let streamSocketType: Int32 = SOCK_STREAM
+#else
+private let streamSocketType = Int32(SOCK_STREAM.rawValue)
+#endif
 
 private func closeDescriptor(_ fd: Int32) { _ = close(fd) }
 

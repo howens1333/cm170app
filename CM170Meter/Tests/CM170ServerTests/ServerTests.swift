@@ -16,8 +16,14 @@ func makeReading(_ tenths: Int, flags: UInt8 = 0x18) -> MeterReading {
     return try! MeterReading(frame: f)
 }
 
+#if canImport(Darwin)
+private let streamSocketType: Int32 = SOCK_STREAM
+#else
+private let streamSocketType = Int32(SOCK_STREAM.rawValue)
+#endif
+
 private func tcpConnect(port: UInt16, host: String = "127.0.0.1") -> Int32? {
-    let fd = socket(AF_INET, Int32(SOCK_STREAM.rawValue), 0)
+    let fd = socket(AF_INET, streamSocketType, 0)
     var addr = sockaddr_in()
     addr.sin_family = sa_family_t(AF_INET)
     addr.sin_port = port.bigEndian
